@@ -1,11 +1,11 @@
 {
     "id": null,
-    "name": "s3-olci-pc-tiete",
-    "title": "Sentinel-3 - Phycocyanin - Tietê River Cascade Reservoirs",
-    "description": "Copernicus Sentinel-3/OLCI derived Phycocyanin (PC) concentration over the Tietê River cascade reservoirs, São Paulo, Brazil. Water quality parameter estimated using ACOLITE atmospheric correction and the algorithm developed by [Lima et al. (2025)](https://doi.org/10.1016/j.hal.2025.102836). This datataset is provided as Cloud Optimized GeoTIFF (COG).",
+    "name": "s3_olci_mq_wqp",
+    "title": "Sentinel-3 - OLCI - MAPAQUALI - Water Quality Parameters",
+    "description": "Water quality parameters derived from the MAPAQUALI daily Sentinel-3/OLCI remote sensing reflectance (s3_olci_mq_rrs-1: ACOLITE atmospheric correction, IdePix pixel classification, O25 BRDF correction), computed per area with the algorithm calibrated for it and delivered as Cloud Optimized GeoTIFF (COG). Currently available for the Tiete River cascade reservoirs (phycocyanin); coverage and parameters will be expanded over time. See the per-area ATBDs.",
     "temporal_composition_schema": null,
     "composition_function": null,
-    "grid_ref_sys": "MGRS",
+    "grid_ref_sys": null,
     "collection_type": "collection",
     "metadata": {
         "providers": [
@@ -24,11 +24,11 @@
                     "processor"
                 ],
                 "url": "https://data.inpe.br/big/",
-                "processing:lineage": "Phycocyanin derived from Sentinel-3/OLCI using ACOLITE and Lima et al. (2025) algorithm",
+                "processing:lineage": "Water quality parameters derived per area from s3_olci_mq_rrs-1 (Rrs already QA-screened; no additional masking). Phycocyanin: hybrid OGA19/LIU17 (Lima et al. 2025) with field-calibration correction (x10); values from -100 to 0 set to 0.1, above 10000 set to 10001, below -100 set to no data.",
                 "processing:level": "WQP",
                 "processing:facility": "LabISA/INPE",
                 "processing:software": {
-                    "mapaqualy-processor": "1.0"
+                    "mapaquali-processor": "1.0"
                 }
             }
         ],
@@ -38,10 +38,12 @@
         }
     },
     "keywords": [
-        "pc",
+        "phycocyanin",
+        "cyanobacteria",
+        "phytoplankton",
+        "water quality",
         "sentinel-3",
         "olci",
-        "phycocianin",
         "cloud optimized geotiff",
         "cog",
         "earth observation",
@@ -58,12 +60,14 @@
         {
             "name": "PC",
             "common_name": "Phycocyanin",
-            "description": "Phycocyanin derived from Sentinel-3/OLCI using ACOLITE and Lima et al. (2025) algorithm",
+            "description": "Phycocyanin concentration derived from Sentinel-3/OLCI Rrs using the hybrid OGA19/LIU17 algorithm (per-area calibration). 0.1 = small negative retrieval floored; 10001 = above the 10000 µg/L validity cap",
             "min_value": 0,
-            "max_value": 1000,
+            "max_value": 10001,
             "nodata": null,
             "scale": 1,
+            "scale_add": null,
             "data_type": "float32",
+            "unit": "µg/L",
             "mime_type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "resolution_x": 300.0,
             "resolution_y": 300.0,
@@ -85,21 +89,18 @@
         ],
         "gsd": [
             300
-        ],
-        "view:off_nadir": [
-            0
         ]
     },
     "item_assets": {
         "PC": {
-            "title": "Phycocyanin derived from Sentinel-3/OLCI using ACOLITE and Lima et al. (2025) algorithm",
+            "title": "Phycocyanin concentration (per-area algorithm)",
             "type": "image/tiff; application=geotiff; profile=cloud-optimized",
             "roles": [
                 "data"
             ]
         },
-        "thumbnail": {
-            "title": "Thumbnail",
+        "PC_thumbnail": {
+            "title": "Phycocyanin — thumbnail",
             "type": "image/png",
             "bands": {
                 "red": "PC",
@@ -114,26 +115,34 @@
     "properties": {
         "sources": [
             "https://dataspace.copernicus.eu/",
-            "https://inthub2.copernicus.eu",
-            "https://scihub.copernicus.eu/",
-            "https://doi.org/10.1016/j.hal.2025.102836",
             "http://www.dpi.inpe.br/labisa/"
         ],
         "renders": {
             "PC": {
-                "title": "Phycocyanin Image",
+                "title": "Phycocyanin concentration (µg/L)",
                 "assets": [
                     "PC"
+                ],
+                "colormap_name": "rdylbu_r",
+                "rescale": [
+                    [
+                        0,
+                        100
+                    ]
                 ],
                 "resampling": "nearest"
             }
         },
-        "mq:title": "S3 Phycocyanin Tietê",
-        "platform": "Sentinel-3/OLCI",
-        "mq:sensor": "OLCI",
-        "mq:product": "FICOCIANINA",
-        "mq:location": "Tiete",
+        "mq:title": "Sentinel-3/OLCI - WQP",
+        "mq:titleLong": "Sentinel-3/OLCI - Water Quality Parameters",
+        "mq:titleShort": "S3 - OLCI - WQP",
         "mq:platform": "Sentinel-3",
-        "mq:portal_show": true
+        "mq:sensor": "OLCI",
+        "mq:product": "WQP",
+        "mq:cloudMask": "IdePix-SNAP13",
+        "mq:atmCorrection": "ACOLITE-20260421.0",
+        "mq:parentCollection": "s3_olci_mq_rrs-1",
+        "mq:portalShow": true,
+        "mq:brdf": "O25-s3brdf-0.1.0"
     }
 }
