@@ -1,0 +1,188 @@
+{
+    "id": null,
+    "name": "CB4A-WPM-L4-OCM",
+    "title": "CBERS-4A/WPM - Level-4 - Cloud and Cloud Shadow Mask (OmniCloudMask)",
+    "description": "CBERS-4A/WPM cloud and cloud shadow mask produced with OmniCloudMask 1.8.1 (model V4) over Brazil from the CB4A-WPM-L4-DN-1 collection, using multispectral BAND3 (red), BAND2 (green) and BAND4 (nir); the panchromatic band is not used. OCM_MASK classes: 0 = clear, 1 = thick cloud, 2 = thin cloud, 3 = cloud shadow, 255 = no data. OCM_CONFIDENCE holds the per-class probability (bands in class order 0-3), stored as uint8 0-100 (scale 0.01), 255 = no data. Item eo:cloud_cover is the percentage of thick plus thin cloud over valid pixels. Masks follow the native 8 m grid of the source scene. This dataset is provided as Cloud Optimized GeoTIFF (COG).",
+    "temporal_composition_schema": null,
+    "composition_function": null,
+    "grid_ref_sys": null,
+    "collection_type": "collection",
+    "metadata": {
+        "providers": [
+            {
+                "name": "National Institute for Space Research (INPE)",
+                "roles": [
+                    "producer",
+                    "processor",
+                    "host",
+                    "licensor"
+                ],
+                "url": "https://data.inpe.br/big/",
+                "processing:lineage": "Cloud and cloud shadow segmentation with OmniCloudMask on the Red, Green and NIR digital numbers of CB4A-WPM-L4-DN-1.",
+                "processing:level": "L4 OCM",
+                "processing:facility": "BDC/BIG",
+                "processing:software": {
+                    "omnicloudmask": "1.8.1",
+                    "omnicloudmask-model": "4.0"
+                }
+            }
+        ],
+        "license": {
+            "type": "Creative-Commons-Attribution-4.0-International",
+            "uri": "https://creativecommons.org/licenses/by/4.0/"
+        }
+    },
+    "keywords": [
+        "cbers",
+        "cbers-4a",
+        "wpm",
+        "level-4",
+        "cloud mask",
+        "cloud shadow mask",
+        "mask",
+        "omnicloudmask",
+        "earth observation",
+        "brazil",
+        "cog",
+        "cloud optimized geotiff"
+    ],
+    "is_public": true,
+    "is_available": true,
+    "category": "eo",
+    "quicklook": [
+        "OCM_MASK",
+        "OCM_MASK",
+        "OCM_MASK"
+    ],
+    "version": 1,
+    "version_predecessor": null,
+    "version_successor": null,
+    "bands": [
+        {
+            "name": "OCM_MASK",
+            "common_name": "OCM_MASK",
+            "description": "OmniCloudMask class: 0 = clear, 1 = thick cloud, 2 = thin cloud, 3 = cloud shadow, 255 = no data",
+            "min_value": 0,
+            "max_value": 3,
+            "nodata": 255,
+            "scale": 1,
+            "data_type": "uint8",
+            "mime_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "resolution_x": 8,
+            "resolution_y": 8,
+            "resolution_unit": "Meter",
+            "center_wavelength": null,
+            "full_width_half_max": null
+        },
+        {
+            "name": "OCM_CONFIDENCE",
+            "common_name": "OCM_CONFIDENCE",
+            "description": "OmniCloudMask per-class probability, 4 bands in class order (1 = clear, 2 = thick cloud, 3 = thin cloud, 4 = cloud shadow); values 0-100, multiply by scale (0.01) to get 0-1; 255 = no data",
+            "min_value": 0,
+            "max_value": 100,
+            "nodata": 255,
+            "scale": 0.01,
+            "data_type": "uint8",
+            "mime_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "resolution_x": 8,
+            "resolution_y": 8,
+            "resolution_unit": "Meter",
+            "center_wavelength": null,
+            "full_width_half_max": null
+        }
+    ],
+    "summaries": {
+        "gsd": [
+            8
+        ],
+        "platform": [
+            "cbers-4A"
+        ],
+        "instruments": [
+            "wpm"
+        ],
+        "constellation": [
+            "cbers-4A"
+        ],
+        "view:off_nadir": [
+            0
+        ]
+    },
+    "item_assets": {
+        "OCM_MASK": {
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "roles": [
+                "data"
+            ],
+            "title": "OmniCloudMask classes",
+            "description": "Cloud and cloud shadow classes (uint8): 0 = clear, 1 = thick cloud, 2 = thin cloud, 3 = cloud shadow, 255 = no data. Embedded color table."
+        },
+        "OCM_CONFIDENCE": {
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "roles": [
+                "data"
+            ],
+            "title": "OmniCloudMask per-class confidence",
+            "description": "Per-class probability (uint8, 4 bands in class order: clear, thick cloud, thin cloud, cloud shadow), values 0-100 with scale 0.01, 255 = no data."
+        },
+        "thumbnail": {
+            "type": "image/png",
+            "roles": [
+                "thumbnail"
+            ],
+            "title": "Thumbnail",
+            "description": "PNG preview of OCM_MASK with the class palette (512 px on the longest side).",
+            "bands": {
+                "red": "OCM_MASK",
+                "green": "OCM_MASK",
+                "blue": "OCM_MASK"
+            }
+        }
+    },
+    "properties": {
+        "sources": [
+            "https://github.com/DPIRD-DMA/OmniCloudMask",
+            "https://doi.org/10.1016/j.rse.2025.114694",
+            "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-L4-DN-1"
+        ],
+        "renders": {
+            "ocm": {
+                "title": "OmniCloudMask classes",
+                "assets": [
+                    "OCM_MASK"
+                ],
+                "nodata": 255,
+                "colormap": {
+                    "0": [
+                        46,
+                        125,
+                        50,
+                        255
+                    ],
+                    "1": [
+                        255,
+                        255,
+                        255,
+                        255
+                    ],
+                    "2": [
+                        144,
+                        202,
+                        249,
+                        255
+                    ],
+                    "3": [
+                        97,
+                        97,
+                        97,
+                        255
+                    ]
+                },
+                "resampling": "nearest"
+            }
+        },
+        "bdc:applications": [
+            "BDCExplorer"
+        ]
+    }
+}
